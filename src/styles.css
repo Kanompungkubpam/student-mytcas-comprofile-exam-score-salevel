@@ -67,6 +67,8 @@
   --color-exam-blue-muted: var(--exam-blue-muted);
   --color-exam-line: var(--exam-line);
   --color-exam-text-soft: var(--exam-text-soft);
+  --color-exam-gold: var(--exam-gold);
+  --color-exam-teal: var(--exam-teal);
 }
 
 :root {
@@ -111,6 +113,8 @@
   --exam-blue-muted: oklch(0.786 0.087 229.8);
   --exam-line: oklch(0.878 0.039 224.2);
   --exam-text-soft: oklch(0.468 0.051 242.1);
+  --exam-gold: oklch(0.785 0.151 78.2);
+  --exam-teal: oklch(0.62 0.13 196.4);
 }
 
 .dark {
@@ -162,9 +166,11 @@
 @layer utilities {
   .exam-pattern {
     background-image:
-      radial-gradient(circle at 12% 16%, color-mix(in oklab, var(--exam-blue-muted) 30%, transparent) 0 2px, transparent 2px),
-      linear-gradient(135deg, color-mix(in oklab, var(--exam-blue-muted) 18%, transparent) 0 1px, transparent 1px),
+      radial-gradient(ellipse 42% 18% at 38% 0%, color-mix(in oklab, var(--exam-teal) 78%, black) 0 66%, transparent 67%),
+      radial-gradient(ellipse 24% 22% at 96% 8%, color-mix(in oklab, var(--exam-blue) 62%, transparent) 0 66%, transparent 67%),
+      radial-gradient(circle at 88% 12%, color-mix(in oklab, var(--exam-gold) 76%, transparent) 0 4px, transparent 5px),
+      radial-gradient(circle at 74% 8%, color-mix(in oklab, var(--exam-teal) 58%, transparent) 0 18px, transparent 19px),
       linear-gradient(180deg, var(--exam-page), color-mix(in oklab, var(--exam-page) 70%, white));
-    background-size: 34px 34px, 24px 24px, 100% 100%;
+    background-repeat: no-repeat;
   }
 }
