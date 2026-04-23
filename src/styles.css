@@ -168,6 +168,8 @@
     background-image:
       radial-gradient(ellipse 42% 18% at 38% 0%, color-mix(in oklab, var(--exam-teal) 78%, black) 0 66%, transparent 67%),
       radial-gradient(ellipse 24% 22% at 96% 8%, color-mix(in oklab, var(--exam-blue) 62%, transparent) 0 66%, transparent 67%),
+      radial-gradient(ellipse 28% 36% at 2% 55%, color-mix(in oklab, var(--exam-surface) 84%, transparent) 0 62%, transparent 63%),
+      radial-gradient(ellipse 18% 42% at 100% 64%, color-mix(in oklab, var(--exam-blue) 26%, transparent) 0 62%, transparent 63%),
       radial-gradient(circle at 88% 12%, color-mix(in oklab, var(--exam-gold) 76%, transparent) 0 4px, transparent 5px),
       radial-gradient(circle at 74% 8%, color-mix(in oklab, var(--exam-teal) 58%, transparent) 0 18px, transparent 19px),
       linear-gradient(180deg, var(--exam-page), color-mix(in oklab, var(--exam-page) 70%, white));
