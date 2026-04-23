@@ -3,15 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ประกาศผลสอบ A-Level TCAS69" },
+      { title: "ประกาศผลสอบ A-Level TCAS69 - mytcas.com" },
       {
         name: "description",
         content: "หน้ารายละเอียดผลสอบ A-Level TCAS69 พร้อมคะแนนรายวิชาทั้ง 9 วิชา",
-      },
-      { property: "og:title", content: "ประกาศผลสอบ A-Level TCAS69" },
-      {
-        property: "og:description",
-        content: "ตรวจสอบรายละเอียดผลสอบ A-Level TCAS69 และคะแนนรายวิชา",
       },
     ],
   }),
@@ -30,75 +25,120 @@ const subjects = [
   { no: 9, name: "Eng ภาษาอังกฤษ", code: "82", score: "85.000" },
 ];
 
-const navItems = [
-  { label: "หน้าแรก", icon: "home", href: "#" },
-  { label: "เข้าสู่ระบบ", icon: "login", href: "#" },
-  { label: "ข้อมูลหลักสูตร", icon: "course", href: "#" },
-  { label: "คู่มือการใช้งาน", icon: "manual", href: "#" },
-];
-
-function NavIcon({ icon }: { icon: string }) {
-  if (icon === "home") {
-    return <img src="/tcas69-logo.svg" alt="TCAS69" className="h-12 w-12 object-contain" />;
-  }
-
-  if (icon === "login") {
-    return (
-      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-        <rect width="48" height="48" rx="9" fill="currentColor" />
-        <circle cx="24" cy="16" r="7" className="fill-primary-foreground" />
-        <rect x="13" y="27" width="22" height="10" rx="5" className="fill-primary-foreground" />
-      </svg>
-    );
-  }
-
-  if (icon === "course") {
-    return (
-      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-        <path d="M5 18 24 8l19 10-19 10L5 18Z" fill="currentColor" />
-        <path d="M13 24v8c0 4 5 8 11 8s11-4 11-8v-8l-11 6-11-6Z" fill="currentColor" />
-        <path d="M40 21v13" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
+/* ────────────────────────────────────────────────
+   Sidebar icons  (person / graduation cap / bookmark)
+   matching the reference screenshot
+──────────────────────────────────────────────── */
+function IconPerson() {
   return (
-    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-      <path d="M13 5h22a4 4 0 0 1 4 4v34H13a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="currentColor" />
-      <path d="M18 7v17l6-4 6 4V7" className="fill-primary-foreground" opacity="0.9" />
-      <path d="M15 39h24" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    <svg viewBox="0 0 40 40" className="h-7 w-7" fill="currentColor" aria-hidden="true">
+      <circle cx="20" cy="13" r="7" />
+      <path d="M6 34c0-7.732 6.268-14 14-14s14 6.268 14 14H6Z" />
     </svg>
   );
 }
 
-function CertificateButton() {
+function IconGraduation() {
   return (
-    <a href="/scores_1379900325147_19d9b106f7c.pdf" target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-[4px] bg-exam-blue px-5 py-3 text-[18px] font-semibold text-primary-foreground shadow-sm transition hover:bg-exam-blue-deep sm:w-auto sm:text-sm">
-      หนังสือรับรองผลการสอบแยกรายวิชา
-    </a>
+    <svg viewBox="0 0 40 40" className="h-7 w-7" fill="currentColor" aria-hidden="true">
+      <path d="M20 6 4 14l16 8 16-8-16-8Z" />
+      <path d="M10 19v8c0 3.866 4.477 7 10 7s10-3.134 10-7v-8l-10 5-10-5Z" />
+      <rect x="33" y="14" width="3" height="10" rx="1.5" />
+    </svg>
   );
 }
 
+function IconBookmark() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-7 w-7" fill="currentColor" aria-hidden="true">
+      <path d="M10 5h20a3 3 0 0 1 3 3v28l-13-7-13 7V8a3 3 0 0 1 3-3Z" />
+    </svg>
+  );
+}
+
+/* ────────────────────────────────────────────────
+   Left sidebar – logo on top, then 3 icon buttons
+──────────────────────────────────────────────── */
+function SideNav() {
+  return (
+    <nav
+      className="fixed left-0 top-0 z-30 flex h-full w-[56px] flex-col items-center gap-1 bg-white py-2 shadow-md"
+      aria-label="เมนูหลัก"
+    >
+      {/* TCAS Logo */}
+      <a href="#" className="mb-2 flex items-center justify-center">
+        <img
+          src="/tcas69-logo.svg"
+          alt="TCAS69"
+          className="h-12 w-12 object-contain"
+        />
+      </a>
+
+      {/* Icon buttons */}
+      {[
+        { label: "โปรไฟล์", Icon: IconPerson },
+        { label: "ข้อมูลหลักสูตร", Icon: IconGraduation },
+        { label: "คู่มือการใช้งาน", Icon: IconBookmark },
+      ].map(({ label, Icon }) => (
+        <a
+          key={label}
+          href="#"
+          title={label}
+          className="flex h-11 w-11 items-center justify-center rounded-xl bg-exam-blue-deep text-white transition hover:opacity-80"
+        >
+          <Icon />
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/* ────────────────────────────────────────────────
+   Subject card – triangle corner badge like the reference
+──────────────────────────────────────────────── */
 function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
   const isAbsent = subject.score === "ขาดสอบ";
   return (
     <article className="relative overflow-hidden rounded-lg border border-exam-blue/40 bg-white shadow-sm">
-      <div className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-br-lg bg-exam-blue text-sm font-semibold text-white">
+      {/* Triangle corner badge – top-left triangle in exam-blue */}
+      <div
+        className="absolute left-0 top-0"
+        style={{
+          width: 0,
+          height: 0,
+          borderStyle: "solid",
+          borderWidth: "36px 36px 0 0",
+          borderColor: "var(--color-exam-blue) transparent transparent transparent",
+        }}
+      />
+      {/* Number on top of the triangle */}
+      <span className="absolute left-1 top-0.5 z-10 text-xs font-bold leading-none text-white">
         {subject.no}
-      </div>
-      <div className="pl-10 pr-4 pt-2 pb-3">
-        <p className="text-base font-semibold text-exam-blue-deep">
-          <span className="text-exam-text-soft">ชื่อวิชา </span>{subject.name}
+      </span>
+
+      {/* Subject info */}
+      <div className="pl-10 pr-4 pt-2 pb-0">
+        <p className="text-[15px] font-semibold leading-snug text-exam-blue-deep">
+          <span className="font-normal text-exam-text-soft">ชื่อวิชา </span>
+          {subject.name}
         </p>
-        <p className="text-sm text-exam-text-soft">
+        <p className="mt-0.5 text-[13px] text-exam-text-soft">
           รหัสวิชา {subject.code}
         </p>
       </div>
-      <div className="grid grid-cols-[1fr_auto] border-t border-exam-blue/30">
-        <div className="flex items-center px-4 py-3 text-sm font-medium text-exam-text-soft">
+
+      {/* Score row */}
+      <div className="mt-3 grid grid-cols-[1fr_auto] border-t border-exam-blue/30">
+        <div className="flex items-center px-4 py-2.5 text-[13px] text-exam-text-soft">
           คะแนนที่ได้ / คะแนนเต็ม
         </div>
-        <div className={`flex min-w-[120px] items-center justify-center px-4 py-3 text-base font-semibold ${isAbsent ? "bg-gray-100 text-gray-500" : "bg-exam-surface-soft text-exam-blue-deep"}`}>
+        <div
+          className={`flex min-w-[110px] items-center justify-center border-l border-exam-blue/30 px-4 py-2.5 text-[14px] font-semibold ${
+            isAbsent
+              ? "bg-exam-surface-soft text-exam-blue-deep"
+              : "bg-exam-surface-soft text-exam-blue-deep"
+          }`}
+        >
           {subject.score}
         </div>
       </div>
@@ -106,50 +146,75 @@ function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
   );
 }
 
-function SideNav() {
+/* ────────────────────────────────────────────────
+   Certificate download button
+──────────────────────────────────────────────── */
+function CertificateButton() {
   return (
-    <nav className="fixed left-0 top-0 z-30 flex h-full w-[60px] flex-col items-center gap-2 bg-white/90 py-4 shadow-md backdrop-blur-sm" aria-label="เมนูหลัก">
-      {navItems.map((item) => (
-        <a key={item.label} href={item.href} className="flex h-12 w-12 items-center justify-center rounded-lg text-exam-blue-deep transition hover:bg-exam-surface-soft" title={item.label}>
-          <NavIcon icon={item.icon} />
-        </a>
-      ))}
-    </nav>
+    <a
+      href="/scores_1379900325147_19d9b106f7c.pdf"
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center justify-center rounded px-6 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:opacity-90"
+      style={{ backgroundColor: "var(--color-exam-blue)" }}
+    >
+      หนังสือรับรองผลการสอบแยกรายวิชา
+    </a>
   );
 }
 
+/* ────────────────────────────────────────────────
+   Page
+──────────────────────────────────────────────── */
 function Index() {
   return (
     <div className="min-h-screen">
       <SideNav />
-      <main className="ml-[60px] min-h-screen text-foreground">
-        <section className="px-4 pb-7 pt-12 text-center sm:pt-16" id="result">
-          <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[280px] max-w-[60vw]" />
-          <h1 className="mt-6 text-[32px] font-bold leading-tight text-exam-blue-deep sm:mt-8 sm:text-4xl">
+
+      <main className="ml-[56px] min-h-screen">
+        {/* Header */}
+        <section className="px-4 pb-6 pt-10 text-center">
+          <img
+            src="/tcas69-logo.svg"
+            alt="mytcas.com TCAS69"
+            className="mx-auto h-auto w-[200px] max-w-[55vw]"
+          />
+          <h1 className="mt-4 text-[28px] font-bold text-exam-blue-deep sm:text-3xl">
             ประกาศผลสอบ A-Level
           </h1>
         </section>
 
-        <section className="mx-auto max-w-[900px] px-4 pb-20 sm:px-8">
-          <div className="overflow-hidden rounded-lg bg-white/95 shadow-lg backdrop-blur-sm">
-            <h2 id="details" className="bg-exam-teal px-4 py-4 text-center text-[24px] font-medium leading-tight text-white sm:py-5 sm:text-2xl">
+        {/* Main card */}
+        <section className="mx-auto max-w-[820px] px-4 pb-20 sm:px-6">
+          <div className="overflow-hidden rounded-lg bg-white shadow-md">
+            {/* Blue header bar */}
+            <h2
+              className="px-4 py-3.5 text-center text-[18px] font-semibold text-white"
+              style={{ backgroundColor: "var(--color-exam-blue)" }}
+            >
               รายละเอียดผลสอบ
             </h2>
-            <div className="px-5 py-8 sm:px-12">
-              <div className="mb-7 text-center text-[22px] font-semibold leading-snug text-exam-blue-deep sm:text-xl">
-                <p>เลขประจำตัวประชาชน&nbsp;&nbsp;••••••••5147</p>
-                <p className="mt-1">ผลสอบจำนวน 9 วิชา</p>
-              </div>
 
-              <div className="grid gap-5">
-                {subjects.map((subject) => (
-                  <SubjectCard key={subject.code} subject={subject} />
-                ))}
-              </div>
+            {/* ID + count – black text */}
+            <div className="px-6 py-6 text-center">
+              <p className="text-[16px] font-medium text-black">
+                เลขประจำตัวประชาชน&nbsp;&nbsp;••••••••5147
+              </p>
+              <p className="mt-1 text-[16px] font-medium text-black">
+                ผลสอบจำนวน 9 วิชา
+              </p>
+            </div>
 
-              <div id="certificate" className="mt-8 flex justify-center">
-                <CertificateButton />
-              </div>
+            {/* Subject list */}
+            <div className="grid gap-4 px-6 pb-6">
+              {subjects.map((subject) => (
+                <SubjectCard key={subject.code} subject={subject} />
+              ))}
+            </div>
+
+            {/* Certificate button */}
+            <div className="flex justify-center pb-8">
+              <CertificateButton />
             </div>
           </div>
         </section>
