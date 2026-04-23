@@ -25,65 +25,86 @@ const subjects = [
   { no: 9, name: "Eng ภาษาอังกฤษ", code: "82", score: "85.000" },
 ];
 
-/* ── Sidebar icons ─────────────────────────────── */
-function IconPerson() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-      <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-    </svg>
-  );
-}
-
-function IconGraduation() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
-    </svg>
-  );
-}
-
-function IconBookmark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-      <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
-    </svg>
-  );
-}
-
-/* ── Left sidebar ──────────────────────────────── */
+/* ── Sidebar ───────────────────────────────────── */
 function SideNav() {
-  const navItems = [
-    { label: "โปรไฟล์", Icon: IconPerson },
-    { label: "ข้อมูลหลักสูตร", Icon: IconGraduation },
-    { label: "คู่มือการใช้งาน", Icon: IconBookmark },
-  ];
-
   return (
     <nav
-      className="fixed left-0 top-0 z-30 flex h-full w-[52px] flex-col items-center gap-2 bg-white py-2 shadow-md"
       aria-label="เมนูหลัก"
+      style={{
+        position: "fixed",
+        left: 0,
+        top: 0,
+        width: 52,
+        height: "100%",
+        backgroundColor: "#fff",
+        boxShadow: "2px 0 8px rgba(0,0,0,0.08)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        padding: "8px 0",
+        gap: 6,
+        zIndex: 30,
+      }}
     >
-      {/* TCAS69 Logo */}
-      <a href="#" className="mb-1 flex items-center justify-center p-1">
-        <img
-          src="/tcas69-logo.svg"
-          alt="TCAS69"
-          className="h-10 w-10 object-contain"
-        />
+      {/* TCAS logo – open-book icon matching the real site */}
+      <a href="#" style={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 4 }}>
+        {/* Book icon from the real nav (icon-eV579) */}
+        <svg width="32" height="32" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TCAS Logo">
+          <path d="M25 0S16 11 0 10.6v11.1l50 0V10.6C34 11 25 0 25 0z" fill="#FFB600"/>
+          <path d="M0 10.7v40.4C16 50.7 25 62 25 62V21.6S16 10.5 0 10.7z" fill="#00A0A9"/>
+          <path d="M50 10.7v40.4C34 50.7 25 62 25 62V21.6S34 10.5 50 10.7z" fill="#006E96"/>
+          <text x="25" y="45" textAnchor="middle" fill="#fff" fontSize="18" fontWeight="bold" fontFamily="sans-serif">69</text>
+        </svg>
       </a>
 
-      {/* Icon buttons */}
-      {navItems.map(({ label, Icon }) => (
-        <a
-          key={label}
-          href="#"
-          title={label}
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:opacity-80"
-          style={{ backgroundColor: "oklch(0.62 0.13 196.4)" }}
-        >
-          <Icon />
-        </a>
-      ))}
+      {/* Person / login */}
+      <a
+        href="#"
+        title="เข้าสู่ระบบ"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          width: 40, height: 40, borderRadius: 10,
+          backgroundColor: "#00A0A9", color: "#fff",
+          transition: "opacity 0.15s",
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
+          <path d="M24 4A10 10 0 1024 24 10 10 0 1024 4zM36.021 28H11.979C9.785 28 8 29.785 8 31.979V33.5c0 3.312 1.885 6.176 5.307 8.063C16.154 43.135 19.952 44 24 44c7.706 0 16-3.286 16-10.5v-1.521C40 29.785 38.215 28 36.021 28z"/>
+        </svg>
+      </a>
+
+      {/* Graduation cap / course */}
+      <a
+        href="#"
+        title="ข้อมูลหลักสูตร"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          width: 40, height: 40, borderRadius: 10,
+          backgroundColor: "#00A0A9", color: "#fff",
+          transition: "opacity 0.15s",
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
+          <path d="M24 6.01C22.97 6.01 21.93 6.24 20.97 6.68L2.87 15.14C2.34 15.38 2 15.92 2 16.5s.34 1.11.87 1.36L20.97 26.31C21.95 26.77 22.97 27 24 27s2.05-.23 3.03-.69L34 23.06V35.5a2.5 2.5 0 003 2.5 2.5 2.5 0 001.5-4.5V21.84a1.5 1.5 0 00-.24-1.07l-.07-.1a1.5 1.5 0 00-.77-.52l-9.64-4.47a1 1 0 01-.33-1.58 1 1 0 011.42-.09l10.44 4.84c.7.32 1.14 1.02 1.14 1.79L46 17.86C45.98 17.85 45.97 17.84 45.95 17.83a1.5 1.5 0 00-1.86-.69L24 6.01z"/>
+          <path d="M15 31.18V35L24 40l9-4.82v-4L24 35l-9-3.82z"/>
+        </svg>
+      </a>
+
+      {/* Bookmark / manual */}
+      <a
+        href="#"
+        title="คู่มือการใช้งาน"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          width: 40, height: 40, borderRadius: 10,
+          backgroundColor: "#00A0A9", color: "#fff",
+          transition: "opacity 0.15s",
+        }}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
+          <path d="M34 6H14c-2.21 0-4 1.79-4 4v32l14-6 14 6V10c0-2.21-1.79-4-4-4z"/>
+        </svg>
+      </a>
     </nav>
   );
 }
@@ -93,97 +114,149 @@ function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
   const isAbsent = subject.score === "ขาดสอบ";
 
   return (
-    <article className="relative overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-      {/* Top-left right-triangle badge in blue */}
+    <div className="xm-box" style={{
+      position: "relative",
+      border: "1px solid #d5d5d7",
+      borderRadius: 8,
+      backgroundColor: "#fff",
+      overflow: "hidden",
+      marginBottom: 0,
+    }}>
+      {/* Triangle number badge — top-left CSS triangle */}
       <div
-        className="absolute left-0 top-0"
+        className="num"
         style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
           width: 0,
           height: 0,
           borderStyle: "solid",
-          borderWidth: "34px 34px 0 0",
-          borderColor: "oklch(0.602 0.168 244.5) transparent transparent transparent",
+          borderWidth: "32px 32px 0 0",
+          borderColor: "#5b87d6 transparent transparent transparent",
         }}
       />
-      <span className="absolute left-[3px] top-[2px] z-10 text-[11px] font-bold leading-none text-white">
+      <b style={{
+        position: "absolute",
+        left: 4,
+        top: 3,
+        fontSize: 11,
+        fontWeight: 700,
+        color: "#fff",
+        lineHeight: 1,
+        zIndex: 1,
+      }}>
         {subject.no}
-      </span>
+      </b>
 
-      {/* Subject name and code */}
-      <div className="pb-0 pl-10 pr-4 pt-2">
-        <p className="text-[14px] font-semibold leading-snug text-black">
-          <span className="font-normal text-black">ชื่อวิชา </span>
-          {subject.name}
-        </p>
-        <p className="mt-0.5 text-[13px] text-black">
-          รหัสวิชา {subject.code}
-        </p>
-      </div>
-
-      {/* Score row */}
-      <div className="mt-2 grid grid-cols-[1fr_auto] border-t border-slate-200">
-        <div className="flex items-center px-4 py-2.5 text-[13px] text-black">
-          คะแนนที่ได้ / คะแนนเต็ม
-        </div>
-        <div
-          className="flex min-w-[110px] items-center justify-center border-l border-slate-200 px-4 py-2.5 text-[13px] font-semibold"
-          style={{
-            backgroundColor: isAbsent ? "oklch(0.976 0.015 223.8)" : "oklch(0.976 0.015 223.8)",
-            color: "oklch(0.447 0.157 249.1)",
-          }}
-        >
-          {subject.score}
-        </div>
-      </div>
-    </article>
+      {/* Content list matching real site structure */}
+      <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        <li style={{ padding: "10px 12px 4px 40px" }}>
+          <span style={{ color: "#191e23", fontSize: 14 }}>ชื่อวิชา </span>
+          <b style={{ color: "#191e23", fontSize: 14 }}>{subject.name}</b>
+        </li>
+        <li style={{ padding: "0 12px 10px 40px" }}>
+          <span style={{ color: "#191e23", fontSize: 14 }}>รหัสวิชา </span>
+          <b style={{ color: "#191e23", fontSize: 14 }}>{subject.code}</b>
+        </li>
+        <li className="score" style={{
+          borderTop: "1px solid #d5d5d7",
+          display: "grid",
+          gridTemplateColumns: "1fr auto",
+        }}>
+          <dl style={{ margin: 0, padding: 0, display: "contents" }}>
+            <dt style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "8px 12px",
+              fontSize: 13,
+              color: "#191e23",
+              margin: 0,
+            }}>
+              คะแนนที่ได้ / คะแนนเต็ม
+            </dt>
+            <dd style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 100,
+              padding: "8px 12px",
+              borderLeft: "1px solid #d5d5d7",
+              backgroundColor: isAbsent ? "#eef2f9" : "#eef2f9",
+              margin: 0,
+            }}>
+              <strong style={{
+                fontSize: 13,
+                fontWeight: 600,
+                color: isAbsent ? "#556eda" : "#191e23",
+              }}>
+                {subject.score}
+              </strong>
+            </dd>
+          </dl>
+        </li>
+      </ul>
+    </div>
   );
 }
 
 /* ── Page ──────────────────────────────────────── */
 function Index() {
   return (
-    <div className="min-h-screen">
+    <div style={{ minHeight: "100vh" }}>
       <SideNav />
 
-      <main className="ml-[52px] min-h-screen">
-        {/* Header section */}
-        <section className="px-4 pb-5 pt-8 text-center">
+      <main style={{ marginLeft: 52, minHeight: "100vh" }}>
+        {/* Header */}
+        <section style={{ textAlign: "center", padding: "32px 16px 16px" }}>
           <img
             src="/tcas69-logo.svg"
             alt="mytcas.com TCAS69"
-            className="mx-auto h-auto w-[180px] max-w-[50vw]"
+            style={{ margin: "0 auto", width: 200, height: "auto", display: "block" }}
           />
-          <h1
-            className="mt-4 text-[26px] font-bold"
-            style={{ color: "oklch(0.2 0.02 264)" }}
-          >
+          <h1 style={{
+            marginTop: 16,
+            fontSize: 26,
+            fontWeight: 700,
+            color: "#191e23",
+          }}>
             ประกาศผลสอบ A-Level
           </h1>
         </section>
 
-        {/* Main content card */}
-        <section className="mx-auto max-w-[780px] px-4 pb-16 sm:px-6">
-          <div className="overflow-hidden rounded-lg bg-white shadow-md">
-            {/* Blue header bar */}
-            <h2
-              className="px-4 py-3 text-center text-[16px] font-semibold text-white"
-              style={{ backgroundColor: "oklch(0.602 0.168 244.5)" }}
-            >
+        {/* Card */}
+        <section style={{ maxWidth: 780, margin: "0 auto", padding: "0 16px 64px" }}>
+          <div style={{
+            borderRadius: 8,
+            backgroundColor: "#fff",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+            overflow: "hidden",
+          }}>
+            {/* Blue header */}
+            <h2 style={{
+              backgroundColor: "#5b87d6",
+              color: "#fff",
+              textAlign: "center",
+              margin: 0,
+              padding: "12px 16px",
+              fontSize: 16,
+              fontWeight: 600,
+            }}>
               รายละเอียดผลสอบ
             </h2>
 
-            {/* ID + count – black */}
-            <div className="px-6 py-5 text-center">
-              <p className="text-[15px] font-medium text-black">
+            {/* ID + count */}
+            <div style={{ textAlign: "center", padding: "20px 16px 16px" }}>
+              <p style={{ margin: 0, fontSize: 15, fontWeight: 500, color: "#191e23" }}>
                 เลขประจำตัวประชาชน&nbsp;&nbsp;••••••••5147
               </p>
-              <p className="mt-1 text-[15px] font-medium text-black">
+              <p style={{ margin: "6px 0 0", fontSize: 15, fontWeight: 500, color: "#191e23" }}>
                 ผลสอบจำนวน 9 วิชา
               </p>
             </div>
 
             {/* Subject list */}
-            <div className="grid gap-3 px-5 pb-6">
+            <div style={{ padding: "0 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
               {subjects.map((subject) => (
                 <SubjectCard key={subject.code} subject={subject} />
               ))}

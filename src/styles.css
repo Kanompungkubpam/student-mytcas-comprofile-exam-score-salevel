@@ -4,6 +4,38 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "tt";
+  src: url("/font/tt-reg.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "tt";
+  src: url("/font/tt-bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "kvl";
+  src: url("/font/kvl-reg.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "kvl";
+  src: url("/font/kvl-bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: fallback;
+}
+
 /*
  * Design system definition.
  *
@@ -19,8 +51,8 @@
  */
 
 @theme inline {
-  --font-sans: 'TT', system-ui, -apple-system, sans-serif;
-  --font-serif: 'KVL', Georgia, serif;
+  --font-sans: "tt", sans-serif;
+  --font-serif: "kvl", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -164,14 +196,14 @@
   }
 
   body {
-    background-color: oklch(0.952 0.031 220.4);
+    background-color: #e9f4ff;
     background-image: url('https://student.mytcas.com/assets/img/bg.webp');
-    background-size: auto 420px;
-    background-position: top right;
-    background-attachment: scroll;
+    background-size: 375px auto;
+    background-position: top 60px right;
+    background-attachment: fixed;
     background-repeat: no-repeat;
-    color: var(--color-foreground);
-    font-family: 'TT', system-ui, -apple-system, sans-serif;
+    color: #191e23;
+    font-family: "tt", sans-serif;
   }
 }
 
