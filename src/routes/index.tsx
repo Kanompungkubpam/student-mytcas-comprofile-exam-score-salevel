@@ -42,22 +42,25 @@ function SideNav() {
         flexDirection: "column",
         alignItems: "center",
         padding: "8px 0",
-        gap: 6,
+        gap: 8,
         zIndex: 30,
       }}
     >
-      {/* TCAS logo – open-book icon matching the real site */}
-      <a href="#" style={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 4 }}>
-        {/* Book icon from the real nav (icon-eV579) */}
-        <svg width="32" height="32" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TCAS Logo">
-          <path d="M25 0S16 11 0 10.6v11.1l50 0V10.6C34 11 25 0 25 0z" fill="#FFB600"/>
-          <path d="M0 10.7v40.4C16 50.7 25 62 25 62V21.6S16 10.5 0 10.7z" fill="#00A0A9"/>
-          <path d="M50 10.7v40.4C34 50.7 25 62 25 62V21.6S34 10.5 50 10.7z" fill="#006E96"/>
-          <text x="25" y="45" textAnchor="middle" fill="#fff" fontSize="18" fontWeight="bold" fontFamily="sans-serif">69</text>
-        </svg>
+      {/* TCAS logo icon from real site */}
+      <a
+        href="#"
+        title="TCAS69"
+        style={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 4 }}
+      >
+        <img
+          src="https://student.mytcas.com/assets/img/icon.svg"
+          alt="TCAS69"
+          width={36}
+          height={36}
+        />
       </a>
 
-      {/* Person / login */}
+      {/* Profile / login — has teal background */}
       <a
         href="#"
         title="เข้าสู่ระบบ"
@@ -65,44 +68,40 @@ function SideNav() {
           display: "flex", alignItems: "center", justifyContent: "center",
           width: 40, height: 40, borderRadius: 10,
           backgroundColor: "#00A0A9", color: "#fff",
-          transition: "opacity 0.15s",
         }}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
-          <path d="M24 4A10 10 0 1024 24 10 10 0 1024 4zM36.021 28H11.979C9.785 28 8 29.785 8 31.979V33.5c0 3.312 1.885 6.176 5.307 8.063C16.154 43.135 19.952 44 24 44c7.706 0 16-3.286 16-10.5v-1.521C40 29.785 38.215 28 36.021 28z"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/>
         </svg>
       </a>
 
-      {/* Graduation cap / course */}
+      {/* Graduation cap — no background, black icon */}
       <a
         href="#"
         title="ข้อมูลหลักสูตร"
         style={{
           display: "flex", alignItems: "center", justifyContent: "center",
-          width: 40, height: 40, borderRadius: 10,
-          backgroundColor: "#00A0A9", color: "#fff",
-          transition: "opacity 0.15s",
+          width: 40, height: 40,
+          color: "#191e23",
         }}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
-          <path d="M24 6.01C22.97 6.01 21.93 6.24 20.97 6.68L2.87 15.14C2.34 15.38 2 15.92 2 16.5s.34 1.11.87 1.36L20.97 26.31C21.95 26.77 22.97 27 24 27s2.05-.23 3.03-.69L34 23.06V35.5a2.5 2.5 0 003 2.5 2.5 2.5 0 001.5-4.5V21.84a1.5 1.5 0 00-.24-1.07l-.07-.1a1.5 1.5 0 00-.77-.52l-9.64-4.47a1 1 0 01-.33-1.58 1 1 0 011.42-.09l10.44 4.84c.7.32 1.14 1.02 1.14 1.79L46 17.86C45.98 17.85 45.97 17.84 45.95 17.83a1.5 1.5 0 00-1.86-.69L24 6.01z"/>
-          <path d="M15 31.18V35L24 40l9-4.82v-4L24 35l-9-3.82z"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zm7-11L1 7l11 6 9-4.91V17h2V7L12 2z"/>
         </svg>
       </a>
 
-      {/* Bookmark / manual */}
+      {/* Bookmark / manual — no background, black icon */}
       <a
         href="#"
         title="คู่มือการใช้งาน"
         style={{
           display: "flex", alignItems: "center", justifyContent: "center",
-          width: 40, height: 40, borderRadius: 10,
-          backgroundColor: "#00A0A9", color: "#fff",
-          transition: "opacity 0.15s",
+          width: 40, height: 40,
+          color: "#191e23",
         }}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" fill="currentColor">
-          <path d="M34 6H14c-2.21 0-4 1.79-4 4v32l14-6 14 6V10c0-2.21-1.79-4-4-4z"/>
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
         </svg>
       </a>
     </nav>
@@ -188,7 +187,7 @@ function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
               <strong style={{
                 fontSize: 13,
                 fontWeight: 600,
-                color: isAbsent ? "#556eda" : "#191e23",
+                color: "#556eda",
               }}>
                 {subject.score}
               </strong>
