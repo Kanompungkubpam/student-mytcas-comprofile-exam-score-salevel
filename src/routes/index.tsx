@@ -31,17 +31,51 @@ const subjects = [
 ];
 
 const navItems = [
-  { label: "หน้าแรก", icon: "69" },
-  { label: "เข้าสู่ระบบ", icon: "●" },
-  { label: "ข้อมูลหลักสูตร", icon: "▰" },
-  { label: "คู่มือการใช้งาน", icon: "▮" },
+  { label: "หน้าแรก", icon: "home" },
+  { label: "เข้าสู่ระบบ", icon: "login" },
+  { label: "ข้อมูลหลักสูตร", icon: "course" },
+  { label: "คู่มือการใช้งาน", icon: "manual" },
 ];
+
+function NavIcon({ icon }: { icon: string }) {
+  if (icon === "home") {
+    return <img src="/tcas69-logo.svg" alt="TCAS69" className="h-12 w-12 object-contain" />;
+  }
+
+  if (icon === "login") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+        <rect width="48" height="48" rx="9" fill="currentColor" />
+        <circle cx="24" cy="16" r="7" className="fill-primary-foreground" />
+        <rect x="13" y="27" width="22" height="10" rx="5" className="fill-primary-foreground" />
+      </svg>
+    );
+  }
+
+  if (icon === "course") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+        <path d="M5 18 24 8l19 10-19 10L5 18Z" fill="currentColor" />
+        <path d="M13 24v8c0 4 5 8 11 8s11-4 11-8v-8l-11 6-11-6Z" fill="currentColor" />
+        <path d="M40 21v13" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+      <path d="M13 5h22a4 4 0 0 1 4 4v34H13a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="currentColor" />
+      <path d="M18 7v17l6-4 6 4V7" className="fill-primary-foreground" opacity="0.9" />
+      <path d="M15 39h24" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 function CertificateButton() {
   return (
-    <button className="w-full rounded-[4px] bg-exam-blue px-5 py-3 text-[18px] font-semibold text-primary-foreground shadow-sm transition hover:bg-exam-blue-deep sm:w-auto sm:text-sm">
+    <a href="/scores_1379900325147_19d9b106f7c.pdf" target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-[4px] bg-exam-blue px-5 py-3 text-[18px] font-semibold text-primary-foreground shadow-sm transition hover:bg-exam-blue-deep sm:w-auto sm:text-sm">
       หนังสือรับรองผลการสอบแยกรายวิชา
-    </button>
+    </a>
   );
 }
 
