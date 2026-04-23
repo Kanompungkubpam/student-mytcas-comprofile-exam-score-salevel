@@ -59,6 +59,14 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-exam-page: var(--exam-page);
+  --color-exam-surface: var(--exam-surface);
+  --color-exam-surface-soft: var(--exam-surface-soft);
+  --color-exam-blue: var(--exam-blue);
+  --color-exam-blue-deep: var(--exam-blue-deep);
+  --color-exam-blue-muted: var(--exam-blue-muted);
+  --color-exam-line: var(--exam-line);
+  --color-exam-text-soft: var(--exam-text-soft);
 }
 
 :root {
@@ -95,6 +103,14 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --exam-page: oklch(0.952 0.031 220.4);
+  --exam-surface: oklch(0.995 0.004 214.3);
+  --exam-surface-soft: oklch(0.976 0.015 223.8);
+  --exam-blue: oklch(0.602 0.168 244.5);
+  --exam-blue-deep: oklch(0.447 0.157 249.1);
+  --exam-blue-muted: oklch(0.786 0.087 229.8);
+  --exam-line: oklch(0.878 0.039 224.2);
+  --exam-text-soft: oklch(0.468 0.051 242.1);
 }
 
 .dark {
@@ -140,5 +156,15 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@layer utilities {
+  .exam-pattern {
+    background-image:
+      radial-gradient(circle at 12% 16%, color-mix(in oklab, var(--exam-blue-muted) 30%, transparent) 0 2px, transparent 2px),
+      linear-gradient(135deg, color-mix(in oklab, var(--exam-blue-muted) 18%, transparent) 0 1px, transparent 1px),
+      linear-gradient(180deg, var(--exam-page), color-mix(in oklab, var(--exam-page) 70%, white));
+    background-size: 34px 34px, 24px 24px, 100% 100%;
   }
 }
