@@ -31,17 +31,51 @@ const subjects = [
 ];
 
 const navItems = [
-  { label: "หน้าแรก", icon: "69" },
-  { label: "เข้าสู่ระบบ", icon: "●" },
-  { label: "ข้อมูลหลักสูตร", icon: "▰" },
-  { label: "คู่มือการใช้งาน", icon: "▮" },
+  { label: "หน้าแรก", icon: "home" },
+  { label: "เข้าสู่ระบบ", icon: "login" },
+  { label: "ข้อมูลหลักสูตร", icon: "course" },
+  { label: "คู่มือการใช้งาน", icon: "manual" },
 ];
+
+function NavIcon({ icon }: { icon: string }) {
+  if (icon === "home") {
+    return <img src="/tcas69-logo.svg" alt="TCAS69" className="h-12 w-12 object-contain" />;
+  }
+
+  if (icon === "login") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+        <rect width="48" height="48" rx="9" fill="currentColor" />
+        <circle cx="24" cy="16" r="7" className="fill-primary-foreground" />
+        <rect x="13" y="27" width="22" height="10" rx="5" className="fill-primary-foreground" />
+      </svg>
+    );
+  }
+
+  if (icon === "course") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+        <path d="M5 18 24 8l19 10-19 10L5 18Z" fill="currentColor" />
+        <path d="M13 24v8c0 4 5 8 11 8s11-4 11-8v-8l-11 6-11-6Z" fill="currentColor" />
+        <path d="M40 21v13" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+      <path d="M13 5h22a4 4 0 0 1 4 4v34H13a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="currentColor" />
+      <path d="M18 7v17l6-4 6 4V7" className="fill-primary-foreground" opacity="0.9" />
+      <path d="M15 39h24" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 function CertificateButton() {
   return (
-    <button className="w-full rounded-[4px] bg-exam-blue px-5 py-3 text-[18px] font-semibold text-primary-foreground shadow-sm transition hover:bg-exam-blue-deep sm:w-auto sm:text-sm">
+    <a href="/scores_1379900325147_19d9b106f7c.pdf" target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center rounded-[4px] bg-exam-blue px-5 py-3 text-[18px] font-semibold text-primary-foreground shadow-sm transition hover:bg-exam-blue-deep sm:w-auto sm:text-sm">
       หนังสือรับรองผลการสอบแยกรายวิชา
-    </button>
+    </a>
   );
 }
 
@@ -78,11 +112,11 @@ function TopNav() {
   return (
     <nav className="sticky top-0 z-30 grid grid-cols-4 border-b border-exam-line bg-exam-surface shadow-sm" aria-label="เมนูหลัก">
       {navItems.map((item) => (
-        <a key={item.label} href="#result" className="flex min-h-[112px] flex-col items-center justify-center gap-2 border-r border-exam-line px-2 text-center last:border-r-0">
-          <span className="flex h-12 min-w-12 items-center justify-center rounded-[8px] text-[28px] font-bold text-exam-blue-deep">
-            {item.icon}
+        <a key={item.label} href="#result" className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 border-r border-exam-line px-1 text-center last:border-r-0 sm:min-h-[112px] sm:gap-2 sm:px-2">
+          <span className="flex h-11 min-w-11 items-center justify-center rounded-[8px] text-exam-blue-deep sm:h-12 sm:min-w-12">
+            <NavIcon icon={item.icon} />
           </span>
-          <span className="text-[24px] font-medium leading-none text-exam-blue-deep lg:text-[18px]">{item.label}</span>
+          <span className="text-[16px] font-medium leading-none text-exam-blue-deep sm:text-[24px] lg:text-[18px]">{item.label}</span>
         </a>
       ))}
     </nav>
@@ -93,16 +127,16 @@ function Index() {
   return (
     <main className="min-h-screen bg-exam-page text-foreground">
       <TopNav />
-      <section className="exam-pattern px-4 pb-7 pt-28 text-center sm:pt-24" id="result">
-        <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[370px] max-w-[72vw]" />
-        <h1 className="mt-9 text-[42px] font-bold leading-tight text-foreground sm:text-5xl">
+      <section className="exam-pattern px-4 pb-7 pt-20 text-center sm:pt-24" id="result">
+        <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[360px] max-w-[72vw]" />
+        <h1 className="mt-8 text-[36px] font-bold leading-tight text-foreground sm:mt-9 sm:text-5xl">
           ประกาศผลสอบ A-Level
         </h1>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-8">
         <div className="overflow-hidden rounded-[8px] bg-exam-surface shadow-md">
-          <h2 id="details" className="bg-exam-blue px-4 py-6 text-center text-[40px] font-medium leading-tight text-primary-foreground sm:text-4xl">
+          <h2 id="details" className="bg-exam-blue px-4 py-5 text-center text-[34px] font-medium leading-tight text-primary-foreground sm:py-6 sm:text-4xl">
             รายละเอียดผลสอบ
           </h2>
           <div className="px-5 py-8 sm:px-12">
