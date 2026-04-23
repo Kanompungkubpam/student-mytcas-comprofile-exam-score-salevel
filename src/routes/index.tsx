@@ -112,11 +112,11 @@ function TopNav() {
   return (
     <nav className="sticky top-0 z-30 grid grid-cols-4 border-b border-exam-line bg-exam-surface shadow-sm" aria-label="เมนูหลัก">
       {navItems.map((item) => (
-        <a key={item.label} href="#result" className="flex min-h-[112px] flex-col items-center justify-center gap-2 border-r border-exam-line px-2 text-center last:border-r-0">
-          <span className="flex h-12 min-w-12 items-center justify-center rounded-[8px] text-[28px] font-bold text-exam-blue-deep">
-            {item.icon}
+        <a key={item.label} href="#result" className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 border-r border-exam-line px-1 text-center last:border-r-0 sm:min-h-[112px] sm:gap-2 sm:px-2">
+          <span className="flex h-11 min-w-11 items-center justify-center rounded-[8px] text-exam-blue-deep sm:h-12 sm:min-w-12">
+            <NavIcon icon={item.icon} />
           </span>
-          <span className="text-[24px] font-medium leading-none text-exam-blue-deep lg:text-[18px]">{item.label}</span>
+          <span className="text-[16px] font-medium leading-none text-exam-blue-deep sm:text-[24px] lg:text-[18px]">{item.label}</span>
         </a>
       ))}
     </nav>
@@ -127,16 +127,16 @@ function Index() {
   return (
     <main className="min-h-screen bg-exam-page text-foreground">
       <TopNav />
-      <section className="exam-pattern px-4 pb-7 pt-28 text-center sm:pt-24" id="result">
-        <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[370px] max-w-[72vw]" />
-        <h1 className="mt-9 text-[42px] font-bold leading-tight text-foreground sm:text-5xl">
+      <section className="exam-pattern px-4 pb-7 pt-20 text-center sm:pt-24" id="result">
+        <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[360px] max-w-[72vw]" />
+        <h1 className="mt-8 text-[36px] font-bold leading-tight text-foreground sm:mt-9 sm:text-5xl">
           ประกาศผลสอบ A-Level
         </h1>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-8">
         <div className="overflow-hidden rounded-[8px] bg-exam-surface shadow-md">
-          <h2 id="details" className="bg-exam-blue px-4 py-6 text-center text-[40px] font-medium leading-tight text-primary-foreground sm:text-4xl">
+          <h2 id="details" className="bg-exam-blue px-4 py-5 text-center text-[34px] font-medium leading-tight text-primary-foreground sm:py-6 sm:text-4xl">
             รายละเอียดผลสอบ
           </h2>
           <div className="px-5 py-8 sm:px-12">
