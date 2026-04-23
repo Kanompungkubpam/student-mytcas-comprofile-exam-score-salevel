@@ -25,86 +25,162 @@ const subjects = [
   { no: 9, name: "Eng ภาษาอังกฤษ", code: "82", score: "85.000" },
 ];
 
+const NAV_ITEMS = [
+  {
+    label: "หน้าแรก",
+    title: "TCAS69",
+    href: "https://student.mytcas.com/",
+    icon: (
+      <img
+        src="https://student.mytcas.com/assets/img/icon.svg"
+        alt="TCAS69"
+        width={32}
+        height={32}
+      />
+    ),
+    hasBg: false,
+    isLogo: true,
+  },
+  {
+    label: "เข้าสู่ระบบ",
+    title: "เข้าสู่ระบบ",
+    href: "https://student.mytcas.com/login",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/>
+      </svg>
+    ),
+    hasBg: true,
+    isLogo: false,
+  },
+  {
+    label: "ข้อมูลหลักสูตร",
+    title: "ข้อมูลหลักสูตร",
+    href: "https://student.mytcas.com/courses",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zm7-11L1 7l11 6 9-4.91V17h2V7L12 2z"/>
+      </svg>
+    ),
+    hasBg: false,
+    isLogo: false,
+  },
+  {
+    label: "คู่มือการใช้งาน",
+    title: "คู่มือการใช้งาน",
+    href: "https://student.mytcas.com/manual",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+      </svg>
+    ),
+    hasBg: false,
+    isLogo: false,
+  },
+];
+
 /* ── Sidebar ───────────────────────────────────── */
 function SideNav() {
   return (
-    <nav
-      aria-label="เมนูหลัก"
-      style={{
-        position: "fixed",
-        left: 0,
-        top: 0,
-        width: 52,
-        height: "100%",
-        backgroundColor: "#fff",
-        boxShadow: "2px 0 8px rgba(0,0,0,0.08)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "8px 0",
-        gap: 8,
-        zIndex: 30,
-      }}
-    >
-      {/* TCAS logo icon from real site */}
-      <a
-        href="#"
-        title="TCAS69"
-        style={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 4 }}
-      >
-        <img
-          src="https://student.mytcas.com/assets/img/icon.svg"
-          alt="TCAS69"
-          width={36}
-          height={36}
-        />
-      </a>
-
-      {/* Profile / login — has teal background */}
-      <a
-        href="#"
-        title="เข้าสู่ระบบ"
+    <>
+      {/* ── Desktop: left vertical sidebar (md+) ── */}
+      <nav
+        aria-label="เมนูหลัก"
+        className="hidden md:flex"
         style={{
-          display: "flex", alignItems: "center", justifyContent: "center",
-          width: 40, height: 40, borderRadius: 10,
-          backgroundColor: "#00A0A9", color: "#fff",
+          position: "fixed",
+          left: 0,
+          top: 0,
+          width: 52,
+          height: "100%",
+          backgroundColor: "#fff",
+          boxShadow: "2px 0 8px rgba(0,0,0,0.08)",
+          flexDirection: "column",
+          alignItems: "center",
+          padding: "8px 0",
+          gap: 8,
+          zIndex: 30,
         }}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/>
-        </svg>
-      </a>
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            title={item.title}
+            target={item.isLogo ? undefined : "_blank"}
+            rel={item.isLogo ? undefined : "noopener noreferrer"}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: item.isLogo ? "auto" : 40,
+              height: item.isLogo ? "auto" : 40,
+              borderRadius: item.hasBg ? 10 : undefined,
+              backgroundColor: item.hasBg ? "#00A0A9" : undefined,
+              color: item.hasBg ? "#fff" : "#191e23",
+              marginBottom: item.isLogo ? 4 : 0,
+              flexShrink: 0,
+            }}
+          >
+            {item.icon}
+          </a>
+        ))}
+      </nav>
 
-      {/* Graduation cap — no background, black icon */}
-      <a
-        href="#"
-        title="ข้อมูลหลักสูตร"
+      {/* ── Mobile: bottom tab bar (< md) ── */}
+      <nav
+        aria-label="เมนูหลัก"
+        className="flex md:hidden"
         style={{
-          display: "flex", alignItems: "center", justifyContent: "center",
-          width: 40, height: 40,
-          color: "#191e23",
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 64,
+          backgroundColor: "#fff",
+          boxShadow: "0 -2px 8px rgba(0,0,0,0.10)",
+          flexDirection: "row",
+          alignItems: "stretch",
+          zIndex: 30,
         }}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zm7-11L1 7l11 6 9-4.91V17h2V7L12 2z"/>
-        </svg>
-      </a>
-
-      {/* Bookmark / manual — no background, black icon */}
-      <a
-        href="#"
-        title="คู่มือการใช้งาน"
-        style={{
-          display: "flex", alignItems: "center", justifyContent: "center",
-          width: 40, height: 40,
-          color: "#191e23",
-        }}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
-        </svg>
-      </a>
-    </nav>
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            title={item.title}
+            target={item.isLogo ? undefined : "_blank"}
+            rel={item.isLogo ? undefined : "noopener noreferrer"}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 3,
+              color: "#00A0A9",
+              textDecoration: "none",
+              fontSize: 10,
+              fontWeight: 500,
+            }}
+          >
+            <span style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 36,
+              height: 36,
+              borderRadius: 10,
+              backgroundColor: item.hasBg ? "#00A0A9" : "transparent",
+              color: item.hasBg ? "#fff" : "#00A0A9",
+            }}>
+              {item.icon}
+            </span>
+            <span style={{ color: "#191e23", fontSize: 10, lineHeight: 1 }}>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+    </>
   );
 }
 
@@ -205,7 +281,7 @@ function Index() {
     <div style={{ minHeight: "100vh" }}>
       <SideNav />
 
-      <main style={{ marginLeft: 52, minHeight: "100vh" }}>
+      <main className="md:ml-[52px] pb-[72px] md:pb-0" style={{ minHeight: "100vh" }}>
         {/* Header */}
         <section style={{ textAlign: "center", padding: "32px 16px 16px" }}>
           <img
