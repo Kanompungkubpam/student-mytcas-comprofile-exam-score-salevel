@@ -31,10 +31,10 @@ const subjects = [
 ];
 
 const navItems = [
-  { label: "หน้าแรก", icon: "home" },
-  { label: "เข้าสู่ระบบ", icon: "login" },
-  { label: "ข้อมูลหลักสูตร", icon: "course" },
-  { label: "คู่มือการใช้งาน", icon: "manual" },
+  { label: "หน้าแรก", icon: "home", href: "#" },
+  { label: "เข้าสู่ระบบ", icon: "login", href: "#" },
+  { label: "ข้อมูลหลักสูตร", icon: "course", href: "#" },
+  { label: "คู่มือการใช้งาน", icon: "manual", href: "#" },
 ];
 
 function NavIcon({ icon }: { icon: string }) {
@@ -80,43 +80,38 @@ function CertificateButton() {
 }
 
 function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
+  const isAbsent = subject.score === "ขาดสอบ";
   return (
-    <article className="relative overflow-hidden rounded-[8px] border-2 border-exam-blue bg-exam-surface shadow-sm">
-      <div className="absolute left-0 top-0 h-0 w-0 border-r-[44px] border-t-[44px] border-r-transparent border-t-exam-blue" />
-      <span className="absolute left-3 top-1.5 z-10 text-[20px] font-semibold leading-none text-primary-foreground">
+    <article className="relative overflow-hidden rounded-lg border border-exam-blue/40 bg-white shadow-sm">
+      <div className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-br-lg bg-exam-blue text-sm font-semibold text-white">
         {subject.no}
-      </span>
-      <div className="pt-7">
-        <div className="px-16 pb-5 sm:px-20">
-          <p className="text-[23px] font-semibold leading-10 text-foreground sm:text-[20px]">
-            <span>ชื่อวิชา </span>{subject.name}
-          </p>
-          <p className="mt-1 text-[23px] font-semibold leading-10 text-foreground sm:text-[20px]">
-            รหัสวิชา {subject.code}
-          </p>
+      </div>
+      <div className="pl-10 pr-4 pt-2 pb-3">
+        <p className="text-base font-semibold text-exam-blue-deep">
+          <span className="text-exam-text-soft">ชื่อวิชา </span>{subject.name}
+        </p>
+        <p className="text-sm text-exam-text-soft">
+          รหัสวิชา {subject.code}
+        </p>
+      </div>
+      <div className="grid grid-cols-[1fr_auto] border-t border-exam-blue/30">
+        <div className="flex items-center px-4 py-3 text-sm font-medium text-exam-text-soft">
+          คะแนนที่ได้ / คะแนนเต็ม
         </div>
-        <div className="grid grid-cols-[1fr_40%] border-t-2 border-exam-blue text-center">
-          <div className="px-2 py-6 text-[23px] font-semibold leading-tight text-foreground sm:text-[20px]">
-            คะแนนที่ได้ / คะแนนเต็ม
-          </div>
-          <div className="bg-exam-surface-soft px-2 py-6 text-[22px] font-semibold leading-tight text-exam-blue-deep sm:text-[20px]">
-            {subject.score}
-          </div>
+        <div className={`flex min-w-[120px] items-center justify-center px-4 py-3 text-base font-semibold ${isAbsent ? "bg-gray-100 text-gray-500" : "bg-exam-surface-soft text-exam-blue-deep"}`}>
+          {subject.score}
         </div>
       </div>
     </article>
   );
 }
 
-function TopNav() {
+function SideNav() {
   return (
-    <nav className="sticky top-0 z-30 grid grid-cols-4 border-b border-exam-line bg-exam-surface shadow-sm" aria-label="เมนูหลัก">
+    <nav className="fixed left-0 top-0 z-30 flex h-full w-[60px] flex-col items-center gap-2 bg-white/90 py-4 shadow-md backdrop-blur-sm" aria-label="เมนูหลัก">
       {navItems.map((item) => (
-        <a key={item.label} href="#result" className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 border-r border-exam-line px-1 text-center last:border-r-0 sm:min-h-[112px] sm:gap-2 sm:px-2">
-          <span className="flex h-11 min-w-11 items-center justify-center rounded-[8px] text-exam-blue-deep sm:h-12 sm:min-w-12">
-            <NavIcon icon={item.icon} />
-          </span>
-          <span className="text-[16px] font-medium leading-none text-exam-blue-deep sm:text-[24px] lg:text-[18px]">{item.label}</span>
+        <a key={item.label} href={item.href} className="flex h-12 w-12 items-center justify-center rounded-lg text-exam-blue-deep transition hover:bg-exam-surface-soft" title={item.label}>
+          <NavIcon icon={item.icon} />
         </a>
       ))}
     </nav>
@@ -125,38 +120,40 @@ function TopNav() {
 
 function Index() {
   return (
-    <main className="min-h-screen bg-exam-page text-foreground">
-      <TopNav />
-      <section className="exam-pattern px-4 pb-7 pt-20 text-center sm:pt-24" id="result">
-        <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[360px] max-w-[72vw]" />
-        <h1 className="mt-8 text-[36px] font-bold leading-tight text-foreground sm:mt-9 sm:text-5xl">
-          ประกาศผลสอบ A-Level
-        </h1>
-      </section>
+    <div className="min-h-screen">
+      <SideNav />
+      <main className="ml-[60px] min-h-screen text-foreground">
+        <section className="px-4 pb-7 pt-12 text-center sm:pt-16" id="result">
+          <img src="/tcas69-logo.svg" alt="mytcas.com TCAS69" className="mx-auto h-auto w-[280px] max-w-[60vw]" />
+          <h1 className="mt-6 text-[32px] font-bold leading-tight text-exam-blue-deep sm:mt-8 sm:text-4xl">
+            ประกาศผลสอบ A-Level
+          </h1>
+        </section>
 
-      <section className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-8">
-        <div className="overflow-hidden rounded-[8px] bg-exam-surface shadow-md">
-          <h2 id="details" className="bg-exam-blue px-4 py-5 text-center text-[34px] font-medium leading-tight text-primary-foreground sm:py-6 sm:text-4xl">
-            รายละเอียดผลสอบ
-          </h2>
-          <div className="px-5 py-8 sm:px-12">
-            <div className="mb-7 text-center text-[34px] font-semibold leading-snug text-foreground sm:text-3xl">
-              <p>เลขประจำตัวประชาชน&nbsp;&nbsp;••••••••5147</p>
-              <p>ผลสอบจำนวน 9 วิชา</p>
-            </div>
+        <section className="mx-auto max-w-[900px] px-4 pb-20 sm:px-8">
+          <div className="overflow-hidden rounded-lg bg-white/95 shadow-lg backdrop-blur-sm">
+            <h2 id="details" className="bg-exam-teal px-4 py-4 text-center text-[24px] font-medium leading-tight text-white sm:py-5 sm:text-2xl">
+              รายละเอียดผลสอบ
+            </h2>
+            <div className="px-5 py-8 sm:px-12">
+              <div className="mb-7 text-center text-[22px] font-semibold leading-snug text-exam-blue-deep sm:text-xl">
+                <p>เลขประจำตัวประชาชน&nbsp;&nbsp;••••••••5147</p>
+                <p className="mt-1">ผลสอบจำนวน 9 วิชา</p>
+              </div>
 
-            <div className="grid gap-7 lg:grid-cols-2 xl:grid-cols-3">
-              {subjects.map((subject) => (
-                <SubjectCard key={subject.code} subject={subject} />
-              ))}
-            </div>
+              <div className="grid gap-5">
+                {subjects.map((subject) => (
+                  <SubjectCard key={subject.code} subject={subject} />
+                ))}
+              </div>
 
-            <div id="certificate" className="mt-8 flex justify-center">
-              <CertificateButton />
+              <div id="certificate" className="mt-8 flex justify-center">
+                <CertificateButton />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   );
 }

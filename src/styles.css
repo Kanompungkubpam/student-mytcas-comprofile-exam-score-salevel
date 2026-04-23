@@ -157,8 +157,17 @@
     border-color: var(--color-border);
   }
 
+  html, body {
+    min-height: 100vh;
+  }
+
   body {
-    background-color: var(--color-background);
+    background-color: var(--exam-page);
+    background-image: url('https://student.mytcas.com/assets/img/bg.webp');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--color-foreground);
   }
 }
