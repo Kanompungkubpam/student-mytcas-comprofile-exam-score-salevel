@@ -79,7 +79,7 @@ function SideNav() {
           href="#"
           title={label}
           className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:opacity-80"
-          style={{ backgroundColor: "oklch(0.447 0.157 249.1)" }}
+          style={{ backgroundColor: "oklch(0.62 0.13 196.4)" }}
         >
           <Icon />
         </a>
@@ -111,20 +111,18 @@ function SubjectCard({ subject }: { subject: (typeof subjects)[number] }) {
 
       {/* Subject name and code */}
       <div className="pb-0 pl-10 pr-4 pt-2">
-        <p className="text-[14px] font-semibold leading-snug" style={{ color: "oklch(0.447 0.157 249.1)" }}>
-          <span className="font-normal" style={{ color: "oklch(0.447 0.157 249.1)" }}>
-            ชื่อวิชา{" "}
-          </span>
+        <p className="text-[14px] font-semibold leading-snug text-black">
+          <span className="font-normal text-black">ชื่อวิชา </span>
           {subject.name}
         </p>
-        <p className="mt-0.5 text-[13px]" style={{ color: "oklch(0.447 0.157 249.1)" }}>
+        <p className="mt-0.5 text-[13px] text-black">
           รหัสวิชา {subject.code}
         </p>
       </div>
 
       {/* Score row */}
       <div className="mt-2 grid grid-cols-[1fr_auto] border-t border-slate-200">
-        <div className="flex items-center px-4 py-2.5 text-[13px]" style={{ color: "oklch(0.468 0.051 242.1)" }}>
+        <div className="flex items-center px-4 py-2.5 text-[13px] text-black">
           คะแนนที่ได้ / คะแนนเต็ม
         </div>
         <div
